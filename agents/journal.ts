@@ -21,8 +21,8 @@ export class Journal {
     }
   }
 
-  recordInput(kind: "question" | "answer", requestId: string, content: string, choices?: string[]): void {
-    this.write({ source: "terminal", id: randomUUID(), timestamp: new Date().toISOString(), type: `user.${kind}`, requestId, content, choices });
+  recordInput(kind: "question" | "answer", requestId: string, content: string, choices?: string[], source: "terminal" | "browser" = "terminal"): void {
+    this.write({ source, id: randomUUID(), timestamp: new Date().toISOString(), type: `user.${kind}`, requestId, content, choices });
   }
 
   private write(record: object): void {

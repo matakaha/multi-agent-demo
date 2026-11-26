@@ -1,5 +1,6 @@
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import type { TaskDatabase } from "./database.js";
+import { AgentConflict, type AgentManager } from "./agent-manager.js";
 
 function send(response: ServerResponse, status: number, body: unknown): void {
   response.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
@@ -29,13 +30,34 @@ function isDate(value: string): boolean {
   return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === value;
 }
 
-export function createApp(database: TaskDatabase) {
+export function createApp(database: TaskDatabase, agents?: AgentManager) {
   return createServer(async (request, response) => {
     try {
       const url = new URL(request.url ?? "/", "http://localhost");
       if ((request.method === "POST" || request.method === "PATCH") &&
         !/^application\/json(?:\s*;|$)/i.test(request.headers["content-type"] ?? "")) {
         return send(response, 415, { error: "Content-Typeにapplication/jsonを指定してください。" });
+      }
+      if (agents && request.method === "GET" && url.pathname === "/api/agents/events") {
+        response.writeHead(200, {
+          "Content-Type": "text/event-stream; charset=utf-8",
+          "Cache-Control": "no-cache, no-transform",
+          "Connection": "keep-alive",
+        });
+        const unsubscribe = agents.subscribe((state) => response.write(`data: ${JSON.stringify(state)}\n\n`));
+        response.on("close", unsubscribe);
+        return;
+      }
+      if (agents && request.method === "POST" && url.pathname === "/api/agents/start") {
+        return send(response, 202, agents.start());
+      }
+      if (agents && request.method === "POST" && url.pathname === "/api/agents/answer") {
+        const body = await readJson(request);
+        if (!isRecord(body) || typeof body.runId !== "string" || typeof body.questionId !== "string" || typeof body.answer !== "string") {
+          return send(response, 400, { error: "実行ID、質問ID、回答を指定してください。" });
+        }
+        agents.answer(body.runId, body.questionId, body.answer);
+        return send(response, 200, agents.snapshot());
       }
       if (request.method === "GET" && url.pathname === "/api/tasks") {
         return send(response, 200, { tasks: database.list() });
@@ -62,6 +84,7 @@ export function createApp(database: TaskDatabase) {
       }
       return send(response, 404, { error: "指定されたAPIが見つかりません。" });
     } catch (error) {
+      if (error instanceof AgentConflict) return send(response, 409, { error: error.message });
       if (error instanceof Error && (error.message === "JSONの形式が正しくありません。" || error.message === "リクエストが大きすぎます。")) {
         return send(response, 400, { error: error.message });
       }
