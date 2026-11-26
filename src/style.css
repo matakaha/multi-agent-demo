@@ -1,0 +1,67 @@
+:root { font-family: "Segoe UI", "Yu Gothic", Meiryo, sans-serif; color: #23322c; background: #f6f7f5; font-synthesis: none; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled, input:disabled { cursor: not-allowed; opacity: .55; }
+button:focus-visible, input:focus-visible { outline: 3px solid #9ab8a7; outline-offset: 3px; }
+.topbar { height: 72px; padding: 0 7%; display: flex; justify-content: space-between; align-items: center; background: #fff; border-bottom: 1px solid #e8ede8; }
+.brand { display: flex; gap: 10px; align-items: center; font-size: 21px; font-weight: 700; letter-spacing: -.8px; }
+.brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; color: white; background: #537c65; font-size: 18px; }
+.brand-dot { color: #8caf96; }
+.topbar-right { display: flex; align-items: center; gap: 9px; color: #85918a; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+.workspace-dot { width: 7px; height: 7px; border-radius: 50%; background: #83b892; }
+.avatar { display: grid; place-items: center; margin-left: 14px; width: 34px; height: 34px; border-radius: 50%; color: #4a705a; background: #e4eee6; font-size: 13px; letter-spacing: 0; }
+.layout { max-width: 1220px; margin: auto; padding: 64px 32px 32px; }
+.eyebrow, .section-label { color: #8b9b90; font-size: 10px; font-weight: 700; letter-spacing: .16em; }
+.eyebrow { display: flex; align-items: center; gap: 9px; }
+.eyebrow-line { width: 25px; height: 2px; background: #88a895; }
+.intro h1 { margin: 16px 0 10px; font-size: clamp(28px, 3.2vw, 39px); letter-spacing: .02em; }
+.intro p { margin: 0; color: #87958a; font-size: 14px; }
+.dashboard { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; margin-top: 40px; }
+.task-panel, .add-panel, .summary-panel { background: white; border: 1px solid #e8eee8; border-radius: 15px; box-shadow: 0 8px 32px rgba(43, 62, 49, .035); }
+.panel-heading { display: flex; align-items: end; justify-content: space-between; padding: 30px 32px 25px; }
+h2 { margin: 8px 0 0; font-size: 19px; letter-spacing: .01em; }
+.panel-heading h2 span { color: #a4b3a8; font-size: 13px; font-weight: 500; margin-left: 5px; }
+.panel-badge { border-radius: 20px; padding: 7px 12px; background: #eff5f0; color: #64856e; font-size: 11px; font-weight: 600; }
+.list-heading { display: grid; grid-template-columns: 1fr 150px; padding: 13px 32px; color: #a6b0a9; background: #fafbf9; border-top: 1px solid #edf1ed; border-bottom: 1px solid #edf1ed; font-size: 11px; }
+.task-list { padding: 0; margin: 0; list-style: none; }
+.task-row { display: grid; grid-template-columns: minmax(0, 1fr) 150px; align-items: center; min-height: 72px; padding: 12px 32px; border-bottom: 1px solid #f0f3f0; }
+.task-name { display: flex; align-items: center; gap: 13px; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; cursor: pointer; }
+.task-name input { appearance: none; flex: 0 0 auto; width: 20px; height: 20px; margin: 0; border: 1.5px solid #cad7cd; border-radius: 6px; cursor: pointer; }
+.task-name input:checked { background: #6b9476; border-color: #6b9476; }
+.task-name input:checked::after { content: "✓"; display: block; color: white; text-align: center; font-size: 14px; line-height: 17px; }
+.completed { color: #aab6ad; text-decoration: line-through; }
+.due-date { color: #87958b; font-size: 12px; white-space: nowrap; }
+.due-date span { font-size: 16px; color: #a2b3a6; }
+.empty { padding: 40px 32px; color: #849288; font-size: 13px; }
+.panel-footer { display: flex; justify-content: space-between; padding: 22px 32px; color: #a2afa5; font-size: 11px; }
+.panel-footer span span { color: #93b79a; }
+.sidebar { display: grid; gap: 20px; }
+.add-panel, .summary-panel { padding: 27px; }
+.add-panel p, .summary-panel p { color: #9aa79d; font-size: 12px; line-height: 1.8; }
+form { display: grid; gap: 9px; margin-top: 24px; }
+form label { margin-top: 9px; font-size: 11px; font-weight: 700; }
+form label span { margin-left: 4px; color: #bc8e81; font-size: 10px; }
+form label .optional { color: #aab5ad; }
+form input { width: 100%; height: 44px; padding: 0 12px; color: #45554a; background: #fbfcfa; border: 1px solid #e2eae3; border-radius: 7px; font-size: 12px; }
+form input::placeholder { color: #bcc7be; }
+.add-button { height: 45px; margin-top: 13px; color: #fff; background: #537d64; border: 0; border-radius: 7px; font-size: 12px; font-weight: 700; }
+.add-button:not(:disabled):hover { background: #416a51; }
+.add-button span { font-size: 17px; margin-right: 5px; }
+.summary-panel { background: #eef4ed; border-color: #e5eee4; }
+.summary-heading { display: flex; justify-content: space-between; align-items: center; }
+.summary-heading > span { color: #8cb098; font-size: 25px; }
+.summary-stats { display: flex; gap: 54px; margin: 24px 0 16px; }
+.summary-stats div { display: grid; gap: 4px; }
+.summary-stats strong { color: #50745b; font-size: 28px; line-height: 1; }
+.summary-stats span { color: #8ba091; font-size: 11px; }
+.progress { height: 5px; background: #dce8dc; border-radius: 10px; overflow: hidden; }
+.progress div { height: 100%; background: #81a98a; border-radius: inherit; transition: width .2s; }
+.summary-panel p { margin-bottom: 0; }
+.error { margin-top: 20px; padding: 14px; border: 1px solid #e8c5bb; border-radius: 8px; background: #fff3ef; color: #9b4134; font-size: 13px; }
+footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 36px; color: #b6c1b8; font-size: 10px; font-weight: 700; letter-spacing: .1em; }
+.reset-button { border: 0; background: transparent; color: #8c9c90; font-size: 11px; letter-spacing: 0; }
+.reset-button:hover { color: #527d61; }
+@media (max-width: 800px) { .dashboard { grid-template-columns: 1fr; } .sidebar { grid-template-columns: 1fr 1fr; } .layout { padding-top: 42px; } }
+@media (max-width: 520px) { .topbar { padding: 0 20px; } .layout { padding: 36px 16px; } .sidebar { grid-template-columns: 1fr; } .panel-heading { padding: 25px 20px; } .list-heading, .task-row { padding-left: 20px; padding-right: 20px; grid-template-columns: minmax(0, 1fr) 110px; gap: 8px; } .task-name { gap: 8px; } .due-date { font-size: 10px; } .panel-footer { padding: 20px; } footer { align-items: start; flex-direction: column; } }
