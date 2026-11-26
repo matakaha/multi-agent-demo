@@ -10,6 +10,8 @@ button:focus-visible, input:focus-visible { outline: 3px solid #9ab8a7; outline-
 .brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; color: white; background: #537c65; font-size: 18px; }
 .brand-dot { color: #8caf96; }
 .topbar-right { display: flex; align-items: center; gap: 9px; color: #85918a; font-size: 10px; font-weight: 700; letter-spacing: .12em; }
+.mission-link { margin-right: 18px; color: #537c65; font-size: 11px; letter-spacing: 0; text-decoration: none; }
+.mission-link:hover { text-decoration: underline; }
 .workspace-dot { width: 7px; height: 7px; border-radius: 50%; background: #83b892; }
 .avatar { display: grid; place-items: center; margin-left: 14px; width: 34px; height: 34px; border-radius: 50%; color: #4a705a; background: #e4eee6; font-size: 13px; letter-spacing: 0; }
 .layout { max-width: 1220px; margin: auto; padding: 64px 32px 32px; }
@@ -64,4 +66,4 @@ footer { display: flex; align-items: center; justify-content: space-between; gap
 .reset-button { border: 0; background: transparent; color: #8c9c90; font-size: 11px; letter-spacing: 0; }
 .reset-button:hover { color: #527d61; }
 @media (max-width: 800px) { .dashboard { grid-template-columns: 1fr; } .sidebar { grid-template-columns: 1fr 1fr; } .layout { padding-top: 42px; } }
-@media (max-width: 520px) { .topbar { padding: 0 20px; } .layout { padding: 36px 16px; } .sidebar { grid-template-columns: 1fr; } .panel-heading { padding: 25px 20px; } .list-heading, .task-row { padding-left: 20px; padding-right: 20px; grid-template-columns: minmax(0, 1fr) 110px; gap: 8px; } .task-name { gap: 8px; } .due-date { font-size: 10px; } .panel-footer { padding: 20px; } footer { align-items: start; flex-direction: column; } }
+@media (max-width: 520px) { .topbar { padding: 0 20px; } .topbar-right { font-size: 0; } .mission-link { font-size: 10px; margin-right: 0; } .layout { padding: 36px 16px; } .sidebar { grid-template-columns: 1fr; } .panel-heading { padding: 25px 20px; } .list-heading, .task-row { padding-left: 20px; padding-right: 20px; grid-template-columns: minmax(0, 1fr) 110px; gap: 8px; } .task-name { gap: 8px; } .due-date { font-size: 10px; } .panel-footer { padding: 20px; } footer { align-items: start; flex-direction: column; } }

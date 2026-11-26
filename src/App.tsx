@@ -84,7 +84,7 @@ export function App() {
     <div className="app-shell">
       <header className="topbar">
         <div className="brand"><span className="brand-mark">✓</span><span>taskboard<span className="brand-dot">.</span></span></div>
-        <div className="topbar-right"><span className="workspace-dot" /> MY WORKSPACE <span className="avatar">T</span></div>
+        <div className="topbar-right"><a className="mission-link" href="/mission">エージェントの活動を見る →</a><span className="workspace-dot" /> MY WORKSPACE <span className="avatar">T</span></div>
       </header>
 
       <main className="layout">
